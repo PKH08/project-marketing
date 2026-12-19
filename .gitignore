@@ -1,0 +1,13 @@
+.kaggle/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.py[cod]
+*.zip
+data/processed/
+reports/
+data/raw/dataset/*.csv
+data/raw/segmentation/*.csv
+data/raw/option-clicks/*.csv
+data/raw/option-spending/*.csv

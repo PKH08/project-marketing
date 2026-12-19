@@ -1,0 +1,23 @@
+name: Marketing Analytics CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -r requirements.txt
+      - run: python src/data_validation.py
+      - run: python src/transform.py
+      - run: python src/metrics.py
+      - run: python src/analysis.py
+      - run: python src/build_dashboard.py
+      - run: python -m pytest tests -q
